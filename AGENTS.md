@@ -57,15 +57,15 @@ Paper is for scratch thinking:
 - diagrams
 - derivations
 - (?) confusions
-- random intuitions
+- (R) random intuitions
 - (-->)implementation ideas
+- (!) new insights
 - test ideas
 
 Most paper notes should not be transcribed. Only harvest durable or actionable
 notes.
 
 ### `notes/lectures/lecture_XX.md`
-
 Use for cleaned lecture harvest.
 
 Store:
@@ -82,11 +82,9 @@ Store:
 Do not store full lecture transcripts.
 
 ### `notes/papers/lecture_XX_papers.md`
-
 Use for lecture-level paper inventory and triage.
 
 Store:
-
 - all papers mentioned in the lecture
 - Core / Core candidate / Skim / Reference-only classification
 - short reason for each classification
@@ -96,24 +94,19 @@ Store:
 Do not store long paper summaries here.
 
 ### `assignment*/PAPER_LINKS.md`
-
 Use for assignment-specific reading queues. Assignment linkage is optional; only
 sync these files when the user names an assignment or the assignment mapping is
 safe to infer.
 
 Each entry should explain:
-
 - which lecture paper triage file it came from
 - why it matters for the assignment
 - which task or file it affects
 - current reading status
 
 ### `assignment*/REFLECTION.md`
-
 Use as the main working ledger while implementing.
-
 Store:
-
 - assignment pre-map
 - current status
 - confusion queue
@@ -128,9 +121,7 @@ Store:
 Do not store full paper summaries or full lecture summaries here.
 
 ### `notes/concepts/*.md`
-
 Use only for concepts that recur across lectures, papers, or assignments.
-
 Examples:
 
 - `bpe.md`
@@ -173,7 +164,7 @@ For each assignment section:
 ## Learning Behavior
 
 When helping with assignments:
-
+- Read `AGENTS.md` inside the assignment
 - Prefer hints, invariants, tests, and debugging questions.
 - Do not directly solve assignment code unless explicitly asked.
 - When code is broken, identify the likely wrong assumption first.
@@ -182,10 +173,9 @@ When helping with assignments:
 - Encourage implementation of small probes and tests.
 - Preserve random thoughts only if they may become useful later.
 
-## Paper Reading Behavior
+## Paper Triage Behavior for a lecture
 
-Paper triage is a 4-step pipeline. Steps gate each other — do not skip ahead.
-
+Steps gate each other — do not skip ahead.
 1. **Extract + fetch** — run `extract_refs.py` then `fetch_paper_metadata.py`. Get abstracts from arXiv metadata.
 2. **First-pass classify** — using abstracts + lecture context only. Lock in Skim and Reference-only. Hold all others.
 3. **PDF evidence** — for every held paper, download the PDF and extract the first ~100 lines (abstract + intro + section headers). This is the minimum evidence.
@@ -211,19 +201,10 @@ When processing a lecture:
 - Link to paper triage files.
 
 ## Skill Routing
-
-Use repo-local skills when the task matches a repeatable workflow.
-
-| Task | Skill |
-| --- | --- |
-| Natural-language lecture paper triage, including "help me identify important papers for lecture X" | `skills/lecture-reference-triage/SKILL.md` |
-| Extract text from PDFs, including papers and assignment handouts | `skills/pdf/SKILL.md` |
-| Fetch arXiv metadata, validate arXiv IDs, or discover canonical PDF URLs | `skills/arxiv-fetch/SKILL.md` |
-
 For CS336 lecture paper triage requests:
 
-- Use `skills/lecture-reference-triage/SKILL.md` as the orchestrator before giving general advice.
-- Use `skills/pdf/SKILL.md` for paper contents and reading evidence.
+- Use `skills/lecture-reference-triage/SKILL.md`  Natural-language lecture paper triage,
+- Use `skills/pdf/SKILL.md` for paper contents and reading evidence,  including papers and assignment handouts
 - Use `skills/arxiv-fetch/SKILL.md` only as a supporting metadata/PDF-discovery tool unless the user explicitly asks for arXiv metadata or a PDF URL.
 - Do not route through a separate one-paper reader workflow by default; keep triage and PDF evidence in the lecture triage path for now.
 
@@ -241,9 +222,7 @@ When proposing file changes, state the target file path clearly.
 When updating notes, keep entries short and action-oriented.
 
 ## Non-Goals
-
 Avoid:
-
 - building a perfect second brain
 - transcribing all lectures
 - summarizing all papers
